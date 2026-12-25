@@ -79,7 +79,12 @@ env.Replace(
         ("PIO_FRAMEWORK_VERSION", framework_version),
         ("CPU_LPC55S28JBD100"),
         ("USB_STACK_BM"),
-        ("USB_STACK_USE_DEDICATED_RAM=1"),
+        # USB_STACK_USE_DEDICATED_RAM is left undefined on purpose. It would
+        # put the USB0 (full-speed device) endpoint list and buffers in the
+        # USB RAM at 0x40100000, which belongs to USB1 and is only free for
+        # other use while USB1 is idle (UM11126, USB1 chapters). With a USB
+        # stick being written through USB1, USB0 then dropped serial data.
+        # The USB1 host driver places its own data there regardless.
         ("USBCON"),
 #        ("DEBUG")
     ],

@@ -73,6 +73,11 @@ env.Replace(
     CPPDEFINES=[
         ("LPC5528_FRAMEWORK"),
         ("TARGET_LPC5528"),
+        # What Arduino libraries look for. The core's Arduino.h is valid C and
+        # it has a wiring_private.h (framework 0.2.12), which U8glib's Arduino
+        # drivers need once ARDUINO is defined.
+        ("ARDUINO", 10808),
+        ("ARDUINO_ARCH_LPC5528"),
         ("F_CPU", "$BOARD_F_CPU"),
         ("MCU_" + target_mcu),
         ("PIO_PLATFORM_VERSION",  platform_version),

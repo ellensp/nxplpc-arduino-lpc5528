@@ -58,7 +58,7 @@ env.Replace(
         #"-flto",
         #"-ffat-lto-objects"
         "-mfpu=fpv5-sp-d16",
-        "-mfloat-abi=soft",
+        "-mfloat-abi=hard",
     ],
 
     CXXFLAGS=[
@@ -96,6 +96,8 @@ env.Replace(
 
     LINKFLAGS=[
         "-mthumb",
+        "-mfpu=fpv5-sp-d16",
+        "-mfloat-abi=hard",
         "--specs=nano.specs",
         "--specs=nosys.specs",
         "-u_printf_float",
@@ -105,7 +107,7 @@ env.Replace(
 
     LIBS=["c", "gcc", "m"],
 
-    SIZEPROGREGEXP=r"^(?:\.text|\.ramcode|\.data|\.rodata|\.text.align|\.ARM.exidx)\s+(\d+).*",
+    SIZEPROGREGEXP=r"^(?:\.text|\.ramcode|\.sramx_code|\.data|\.rodata|\.text.align|\.ARM.exidx)\s+(\d+).*",
     SIZEDATAREGEXP=r"^(?:\.ram_isr_vector|\.ramcode|\.data|\.bss|\.noinit)\s+(\d+).*",
     SIZECHECKCMD="$SIZETOOL -A -d $SOURCES",
     SIZEPRINTCMD='$SIZETOOL -B -d $SOURCES',

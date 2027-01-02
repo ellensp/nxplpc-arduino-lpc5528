@@ -83,7 +83,7 @@ env.Append(
         join(SYSTEM_DIR, "CMSIS", "bin")
     ],
 
-    LIBS=["power_softabi"]
+    LIBS=["power_hardabi"]
 )
 
 #
